@@ -1,76 +1,271 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DJ Dan’s Music Bingo</title>
 <meta name="description" content="DJ Dan’s Music Bingo, played in loving memory of Bryan. Large-print cards and music bingo for parties, family gatherings, and retirement homes.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eceff4;--fg:#1e2340;--mut:#555d75;--panel:#fff;--bd:#cfd5e2;--acc:#8a5410;--btn:#1e2340;--onbtn:#fff;--flame:#f2a33a;--wax:#dfe3ee;--hit:#ffc93c;--onhit:#1e2340;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b36;--fg:#eceff8;--mut:#a7afc9;--panel:#20264a;--bd:#343c68;--acc:#f2b25c;--btn:#f2b25c;--onbtn:#171b36;--flame:#ffc46b;--wax:#39426f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#171b36;--fg:#eceff8;--mut:#a7afc9;--panel:#20264a;--bd:#343c68;--acc:#f2b25c;--btn:#f2b25c;--onbtn:#171b36;--flame:#ffc46b;--wax:#39426f;color-scheme:dark}
+:root{
+  --bg:#070B14;
+  --fg:#F8FAFC;
+  --mut:#94A3B8;
+  --panel:rgba(15,23,42,0.82);
+  --panel-solid:#0F172A;
+  --bd:rgba(148,163,184,0.18);
+  --acc:#F59E0B;
+  --acc-soft:rgba(245,158,11,0.14);
+  --btn:linear-gradient(135deg,#FBBF24 0%,#F59E0B 55%,#D97706 100%);
+  --onbtn:#070B14;
+  --flame:#FBBF24;
+  --wax:#1E293B;
+  --hit:linear-gradient(135deg,#FDE68A 0%,#F59E0B 100%);
+  --onhit:#070B14;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 "Hanken Grotesk",system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:0 18px 48px}
-h1,h2,h3,.num,.memory{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.01em}
-h1{font-size:clamp(2.2rem,10vw,3.4rem);line-height:1.08;margin:16px 0 10px}
-h2{font-size:1.6rem;line-height:1.2;margin:0 0 14px}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(245,158,11,0.14), transparent 70%),
+    radial-gradient(circle at 85% 35%, rgba(56,189,248,0.06), transparent 45%),
+    radial-gradient(circle at 15% 75%, rgba(245,158,11,0.05), transparent 45%);
+  color:var(--fg);
+  font:1rem/1.6 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  min-height:100vh;
+}
+main{max-width:720px;margin:0 auto;padding:0 18px 56px}
+h1,h2,h3,.num,.memory{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:-.015em}
+h1{font-size:clamp(2.2rem,9vw,3.3rem);line-height:1.08;margin:14px 0 10px;color:#fff}
+h2{font-size:1.5rem;line-height:1.25;margin:0 0 12px;color:#fff}
 p{margin:0 0 14px}
-.mut{color:var(--mut);font-size:.95rem}
-nav{display:flex;gap:6px;padding:14px 0}
-nav button{flex:1;min-height:48px;border:2px solid var(--bd);background:var(--panel);color:var(--fg);border-radius:12px;font:600 1rem "Hanken Grotesk",system-ui,sans-serif}
-nav button{font:600 .86rem "Hanken Grotesk",system-ui,sans-serif;padding:0 2px}nav button.on{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
-.hero{text-align:center;padding:26px 0 30px;border-bottom:1px solid var(--bd)}
-.tag{font-size:1.15rem;margin:0 0 6px}
-.memory{font-size:1.2rem;color:var(--acc);margin:16px 0 8px}
-section{padding:30px 0;border-bottom:1px solid var(--bd)}
-section:last-of-type{border-bottom:0}
+.mut{color:var(--mut);font-size:.9rem}
+
+/* Top Glass Header & Navigation */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(7,11,20,0.82);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bd);
+  margin:0 -18px 18px;
+  padding:12px 18px;
+}
+.brandline{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+.brandtitle{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:.95rem;
+  color:#fff;
+}
+.brandbadge{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--btn);
+  color:#070B14;
+  font-weight:900;
+  font-size:.8rem;
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(245,158,11,0.25);
+}
+.mempill{
+  font-size:.72rem;
+  font-weight:600;
+  color:#FCD34D;
+  background:var(--acc-soft);
+  border:1px solid rgba(245,158,11,0.3);
+  padding:4px 10px;
+  border-radius:999px;
+}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{
+  flex:1 1 auto;
+  min-height:42px;
+  border:1px solid var(--bd);
+  background:rgba(30,41,59,0.5);
+  color:#CBD5E1;
+  border-radius:999px;
+  font:600 .8rem "Inter",system-ui,sans-serif;
+  padding:6px 10px;
+  cursor:pointer;
+  transition:all .18s ease;
+}
+nav button:hover{color:#fff;border-color:rgba(245,158,11,0.45)}
+nav button.on{
+  background:var(--btn);
+  color:var(--onbtn);
+  border-color:transparent;
+  font-weight:700;
+  box-shadow:0 8px 22px -6px rgba(245,158,11,0.45);
+}
+
+/* Hero & Sections */
+.hero{
+  text-align:center;
+  padding:30px 20px 32px;
+  margin-bottom:24px;
+  border-radius:24px;
+  background:linear-gradient(180deg,rgba(30,41,59,0.6) 0%,rgba(15,23,42,0.85) 100%);
+  border:1px solid rgba(245,158,11,0.3);
+  box-shadow:0 24px 60px -24px rgba(245,158,11,0.18);
+}
+.tag{font-size:1.05rem;color:#CBD5E1;margin:0 0 8px}
+.memory{
+  font-size:1.15rem;
+  font-style:italic;
+  background:linear-gradient(135deg,#FDE68A 0%,#F59E0B 60%,#D97706 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin:10px 0 18px;
+}
+section{
+  padding:24px;
+  margin-bottom:18px;
+  border-radius:20px;
+  background:linear-gradient(180deg,rgba(30,41,59,0.5) 0%,rgba(15,23,42,0.75) 100%);
+  border:1px solid var(--bd);
+  box-shadow:0 18px 40px -22px rgba(0,0,0,0.7);
+}
 ol{list-style:none;margin:0;padding:0}
-li.step{display:flex;gap:16px;padding:10px 0}
-.num{font-size:2rem;line-height:1;color:var(--acc);min-width:1.4ch}
-.step b{display:block;font-weight:600}.step span{color:var(--mut)}
-.quiet{background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:20px}
+li.step{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid rgba(148,163,184,0.1)}
+li.step:last-child{border-bottom:0;padding-bottom:0}
+.num{
+  font-size:1.35rem;line-height:1;color:#FBBF24;
+  width:34px;height:34px;border-radius:999px;
+  background:var(--acc-soft);border:1px solid rgba(245,158,11,0.3);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.step b{display:block;font-weight:700;color:#fff}.step span{color:var(--mut);font-size:.92rem}
+.quiet{background:rgba(7,11,20,0.55);border:1px solid rgba(245,158,11,0.22);border-radius:16px;padding:18px}
 .quiet p:last-child{margin:0}
-footer{text-align:center;color:var(--mut);font-size:.95rem;padding-top:8px}
-.btn{display:block;width:100%;padding:16px;border:0;border-radius:12px;background:var(--btn);color:var(--onbtn);font:600 1.1rem "Hanken Grotesk",system-ui,sans-serif;margin-top:12px;text-align:center;text-decoration:none}
-.btn.alt{background:var(--panel);color:var(--fg);border:2px solid var(--bd)}
-.btn:disabled{opacity:.45}
-.row{display:flex;gap:8px}.row>*{flex:1}
-label{display:block;font-weight:600;margin:14px 0 4px}
-label.chk{display:flex;align-items:center;gap:10px;margin:12px 0}
-input[type=checkbox]{width:22px;height:22px;flex:none}
-input[type=text],input[type=number],input[type=password],select,textarea{width:100%;padding:12px;border:2px solid var(--bd);border-radius:10px;background:var(--panel);color:var(--fg);font:inherit}
-textarea{min-height:170px;resize:vertical}
-.err{color:var(--acc);font-weight:600;min-height:1.4em;margin:8px 0 0}
-.now{background:var(--panel);border:2px solid var(--bd);border-radius:16px;padding:22px 16px;text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center}
-.now b{display:block;font-family:"Fraunces",Georgia,serif;font-size:2rem;line-height:1.15;font-weight:600}
-.now span{font-size:1.15rem;color:var(--mut);margin-top:6px}
-ol.hist{margin:0;padding-left:1.6em;list-style:decimal}ol.hist li{padding:5px 0;border-bottom:1px solid var(--bd)}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.hd{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.3rem;text-align:center;color:var(--acc)}
-.cell{border:2px solid var(--bd);background:var(--panel);border-radius:8px;padding:4px 3px;min-height:76px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:.68rem;line-height:1.15;overflow-wrap:anywhere}
-.cell b{font-size:.74rem}.cell i{font-style:normal;color:var(--mut);margin-top:2px}
-.cell.hit{background:var(--hit);color:var(--onhit);border-color:var(--hit)}.cell.hit i{color:var(--onhit)}
-.cell.free{background:var(--btn);color:var(--onbtn);border-color:var(--btn);font-size:.9rem;font-weight:600}
-.lp .cell{min-height:96px;font-size:.78rem}.lp .cell b{font-size:.85rem}
-.card{background:var(--panel);border:2px solid var(--bd);border-radius:14px;padding:10px;margin:12px 0;break-inside:avoid}
-.card h3{margin:0 0 6px;font-size:1.05rem;display:flex;justify-content:space-between}
-.memo{text-align:center;margin:8px 0 0;font-size:.85rem;color:var(--mut)}
-.status{padding:14px;border-radius:12px;font-weight:600;text-align:center;margin:12px 0;background:var(--panel);border:2px solid var(--bd)}
-.status.win{background:var(--hit);color:var(--onhit);border-color:var(--hit);font-size:1.3rem}
+footer{
+  text-align:center;color:var(--mut);font-size:.85rem;
+  padding-top:22px;margin-top:28px;border-top:1px solid var(--bd);
+}
+
+/* Controls & Inputs */
+.btn{
+  display:block;width:100%;padding:14px 20px;border:0;border-radius:999px;
+  background:var(--btn);color:var(--onbtn);
+  font:700 .98rem "Inter",system-ui,sans-serif;
+  margin-top:12px;text-align:center;text-decoration:none;cursor:pointer;
+  box-shadow:0 12px 26px -10px rgba(245,158,11,0.45);
+  transition:transform .15s ease,filter .15s ease;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(0.99)}
+.btn.alt{
+  background:rgba(30,41,59,0.75);
+  color:#E2E8F0;
+  border:1px solid var(--bd);
+  box-shadow:none;
+}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:stretch}.row>*{flex:1}
+label{display:block;font-weight:600;font-size:.85rem;color:#CBD5E1;margin:14px 0 6px}
+label.chk{display:flex;align-items:center;gap:10px;margin:12px 0;color:#E2E8F0;font-weight:500}
+input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:#F59E0B}
+input[type=text],input[type=number],input[type=password],select,textarea{
+  width:100%;padding:12px 14px;
+  border:1px solid var(--bd);border-radius:12px;
+  background:rgba(7,11,20,0.85);color:#F8FAFC;font:inherit;font-size:.95rem;
+  transition:border-color .15s ease;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#F59E0B}
+textarea{min-height:150px;resize:vertical}
+.err{color:#FBBF24;font-weight:600;min-height:1.4em;margin:8px 0 0;font-size:.9rem}
+
+/* Spotlight & Cards */
+.now{
+  background:linear-gradient(180deg,rgba(30,41,59,0.75) 0%,rgba(15,23,42,0.92) 100%);
+  border:1px solid rgba(245,158,11,0.38);
+  border-radius:20px;padding:24px 18px;text-align:center;min-height:160px;
+  display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 20px 45px -20px rgba(245,158,11,0.2);
+}
+.now b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.95rem;line-height:1.15;font-weight:700;color:#fff}
+.now span{font-size:1.05rem;color:#38BDF8;margin-top:6px;font-weight:500}
+ol.hist{margin:0;padding-left:1.5em;list-style:decimal;color:#CBD5E1}
+ol.hist li{padding:7px 0;border-bottom:1px solid rgba(148,163,184,0.12)}
+
+/* 5x5 Bingo Grid */
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.hd{
+  font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.2rem;
+  text-align:center;color:#FBBF24;padding:4px 0;
+  background:var(--acc-soft);border-radius:8px;
+}
+.cell{
+  border:1px solid var(--bd);
+  background:rgba(7,11,20,0.85);
+  border-radius:10px;padding:5px 4px;min-height:74px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;font-size:.68rem;line-height:1.18;overflow-wrap:anywhere;
+  color:#F8FAFC;transition:all .14s ease;
+}
+.cell b{font-size:.74rem;font-weight:700}.cell i{font-style:normal;color:var(--mut);margin-top:2px;font-size:.64rem}
+.cell.hit{
+  background:var(--hit);color:var(--onhit);border-color:#FDE68A;
+  box-shadow:0 6px 16px -4px rgba(245,158,11,0.45);
+}
+.cell.hit i{color:#1E293B;font-weight:600}
+.cell.free{
+  background:var(--btn);color:var(--onbtn);border-color:transparent;
+  font-size:.85rem;font-weight:800;letter-spacing:.05em;
+}
+.lp .cell{min-height:92px;font-size:.76rem}.lp .cell b{font-size:.84rem}
+.card{
+  background:linear-gradient(180deg,rgba(30,41,59,0.58) 0%,rgba(15,23,42,0.85) 100%);
+  border:1px solid var(--bd);border-radius:18px;padding:14px;margin:14px 0;break-inside:avoid;
+  box-shadow:0 16px 36px -20px rgba(0,0,0,0.75);
+}
+.card h3{margin:0 0 10px;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.memo{text-align:center;margin:10px 0 0;font-size:.82rem;color:#FCD34D;font-style:italic}
+.status{padding:14px;border-radius:14px;font-weight:700;text-align:center;margin:12px 0;background:var(--panel);border:1px solid var(--bd)}
+.status.win{background:var(--hit);color:var(--onhit);border-color:#FDE68A;font-size:1.15rem}
+
 .flame{transform-origin:50% 90%;animation:flick 3.2s ease-in-out infinite}
 @keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(.96,1.05) rotate(-1.5deg)}60%{transform:scale(1.03,.97) rotate(1deg)}}
 @media (prefers-reduced-motion:reduce){.flame{animation:none}}
-.q{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}.q button{border:2px solid var(--bd);background:var(--panel);color:var(--fg);border-radius:8px;padding:6px 10px;font:600 .85rem "Hanken Grotesk",system-ui,sans-serif}.pill{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--hit);color:var(--onhit);margin-right:6px}.pill.p{background:var(--btn);color:var(--onbtn)}.msg{padding:10px;border-radius:10px;border:2px solid var(--acc);font-weight:600;margin:10px 0}.rules label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;margin:8px 0}.rules input[type=number]{width:80px}.vipbox{background:var(--panel);border:2px solid var(--hit);border-radius:14px;padding:14px;margin-top:22px}
+
+.q{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(148,163,184,0.12)}
+.q button{border:1px solid var(--bd);background:rgba(30,41,59,0.8);color:#F8FAFC;border-radius:999px;padding:6px 12px;font:600 .8rem "Inter",system-ui,sans-serif;cursor:pointer}
+.q button:hover{border-color:#F59E0B;color:#FCD34D}
+.pill{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--hit);color:var(--onhit);margin-right:6px}
+.pill.p{background:rgba(56,189,248,0.2);color:#7DD3FC;border:1px solid rgba(56,189,248,0.3)}
+.msg{padding:12px 14px;border-radius:12px;border:1px solid rgba(245,158,11,0.45);background:var(--acc-soft);color:#FDE68A;font-weight:600;margin:10px 0;font-size:.9rem}
+.rules label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;margin:10px 0}
+.rules input[type=number]{width:84px}
+.vipbox{
+  background:linear-gradient(180deg,rgba(245,158,11,0.08) 0%,rgba(15,23,42,0.85) 100%);
+  border:1px solid rgba(245,158,11,0.4);border-radius:18px;padding:16px;margin-top:22px;
+}
+
 @page{margin:.5in}
 @media print{
  :root{padding:0}body{background:#fff;color:#000}
- nav,.noprint,#err,textarea,label,input,.btn,h2,.mut,.err{display:none!important}
+ .topbar,nav,.noprint,#err,textarea,label,input,.btn,h2,.mut,.err{display:none!important}
  #sheet{display:block}
- .card{border:2px solid #000;background:#fff;margin:0 0 .25in;border-radius:0}
- .hd,.card h3,.memo{color:#000}
+ .card{border:2px solid #000;background:#fff;margin:0 0 .25in;border-radius:0;box-shadow:none}
+ .hd,.card h3,.memo{color:#000;background:none}
  .cell{border:1.5px solid #000;background:#fff;color:#000;border-radius:0;min-height:.85in;font-size:10.5pt}
  .cell b{font-size:11.5pt}.cell i{color:#222}
  .cell.free{background:#000;color:#fff}
@@ -83,14 +278,23 @@ ol.hist{margin:0;padding-left:1.6em;list-style:decimal}ol.hist li{padding:5px 0;
 </head>
 <body>
 <main>
-<nav>
-<button data-t="home">Home</button><button data-t="req">Requests</button><button data-t="play">Host Booth</button><button data-t="setup">Print Deck</button>
-</nav>
+<div class="topbar">
+  <div class="brandline">
+    <div class="brandtitle">
+      <span class="brandbadge">&#9835;</span>
+      <span>DJ Dan’s Music Bingo</span>
+    </div>
+    <span class="mempill">For Bryan</span>
+  </div>
+  <nav>
+    <button data-t="home">Home</button><button data-t="card">Player Card</button><button data-t="req">Requests</button><button data-t="play">Host Booth</button><button data-t="setup">Print Deck</button>
+  </nav>
+</div>
 <div id="view"></div>
 </main>
 <script>
 var S={title:"DJ Dan’s Music Bingo",songs:[],cards:[],played:[],free:true,lp:true,memo:true,pattern:"line",notes:"",pinh:"",vipcode:"",vip:[],party:[],log:[],last:{},since:0,rules:{max:1,cool:10,cap:15,vipEvery:4,peak:false}};
-var tab="home",checkNum="",checkRes=null,unlocked=false,vipOK=false,msg="";
+var tab="home",checkNum="",checkRes=null,unlocked=false,vipOK=false,msg="",playerCard=1,playerMarks={};
 try{var raw0=localStorage.getItem("djdan-bingo");if(raw0)S=Object.assign(S,JSON.parse(raw0))}catch(e){}
 function save(){try{localStorage.setItem("djdan-bingo",JSON.stringify(S))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -151,7 +355,7 @@ function generate(){
  while(cards.length<n&&tries<n*50){
   tries++;
   var pick=shuffle(songs.map(function(_,i){return i})).slice(0,need);
-  var key=pick.slice().sort(function(a,b){return a-b}).join(",");
+  var key=pick.join(",");
   if(seen[key])continue;seen[key]=1;
   if(free)pick.splice(12,0,-1);
   cards.push(pick);
@@ -171,14 +375,14 @@ function next(){
  S.played.push(left[Math.floor(Math.random()*left.length)]);save();render();
 }
 function undo(){S.played.pop();save();render()}
-function resetGame(){if(confirm("Clear all played songs and start a new round?")){S.played=[];checkRes=null;save();render()}}
+function resetGame(){S.played=[];checkRes=null;save();render()}
 function check(){
  var v=parseInt(document.getElementById("cn").value,10);checkNum=v||"";
  checkRes=(v>=1&&v<=S.cards.length)?v-1:-2;render();
 }
 function go(t){tab=t;render();window.scrollTo(0,0)}
 function homeView(){return '<header class="hero">'
- +'<svg viewBox="0 0 40 66" width="46" height="76" role="img" aria-label="A lit candle"><path class="flame" d="M20 3c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19z" fill="var(--flame)"/><rect x="19" y="30" width="2" height="7" fill="var(--fg)"/><rect x="11" y="36" width="18" height="26" rx="2" fill="var(--wax)" stroke="var(--bd)"/></svg>'
+ +'<svg viewBox="0 0 40 66" width="44" height="72" role="img" aria-label="A lit candle"><path class="flame" d="M20 3c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19z" fill="var(--flame)"/><rect x="19" y="30" width="2" height="7" fill="#F8FAFC"/><rect x="11" y="36" width="18" height="26" rx="3" fill="var(--wax)" stroke="rgba(245,158,11,0.4)"/></svg>'
  +'<h1>DJ Dan’s Music Bingo</h1><p class="tag">Name that song. Mark your card. Shout bingo.</p><p class="memory">Played in loving memory of Bryan.</p>'
  +'<a class="btn" href="https://www.facebook.com/daniel.bookhart/" target="_blank" rel="noopener">Find DJ Dan on Facebook</a><button class="btn alt" onclick="go(\'req\')">Request a song</button></header>'
  +'<section><h2>How a night works</h2><ol>'
@@ -186,33 +390,33 @@ function homeView(){return '<header class="hero">'
  +'<li class="step"><span class="num">2</span><div><b>Listen up</b><span>Dan plays a song. If it’s on your card, mark it.</span></div></li>'
  +'<li class="step"><span class="num">3</span><div><b>Make a line</b><span>Five in a row, across, down, or corner to corner. The center square is free.</span></div></li>'
  +'<li class="step"><span class="num">4</span><div><b>Call it</b><span>Shout bingo and Dan checks your card on the spot.</span></div></li></ol></section>'
- +'<section><h2>Made for every room</h2><p>Big, easy-to-read cards and familiar songs make music bingo a good fit for parties, family gatherings, and retirement homes.</p></section>'
- +'<section><h2>For Bryan</h2><div class="quiet"><p>These nights are for Bryan, Dan’s son. Every song played and every game won carries his name.</p><p>If a song makes you think of him, tell Dan and he’ll work it into the night.</p></div></section>'
- +'<footer>DJ Dan. In loving memory of Bryan.</footer>';}
+ +'<section><h2>Made for every room</h2><p class="mut" style="font-size:1rem">Big, easy-to-read cards and familiar songs make music bingo a good fit for parties, family gatherings, and retirement homes.</p></section>'
+ +'<section><h2>For Bryan</h2><div class="quiet"><p>These nights are for Bryan, Dan’s son. Every song played and every game won carries his name.</p><p class="mut" style="margin-top:8px">If a song makes you think of him, tell Dan and he’ll work it into the night.</p></div></section>'
+ +'<footer>DJ Dan &bull; In loving memory of Bryan &bull; <a href="https://phiprime13.github.io/" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:none;font-weight:600">Built by Prime Web Builds</a></footer>';}
 function setupView(){
  var n=S.cards.length;
- return '<label for="name">Game name</label><input type="text" id="name" value="'+esc(S.title)+'">'
+ return '<section><label for="name" style="margin-top:0">Game name</label><input type="text" id="name" value="'+esc(S.title)+'">'
  +'<label for="songs">Songs, one per line as Title - Artist</label><textarea id="songs" placeholder="Title - Artist">'+esc(S.songs.join("\n"))+'</textarea>'
  +'<label for="sf">Or import song files (.txt, .csv, or audio files)</label><input type="file" id="sf" multiple accept=".txt,.csv,audio/*" onchange="importFiles(this)">'
- +'<p class="mut">Use 40 or more songs so every card is different. Audio files add their file names as titles, so name them Title - Artist.</p>'
+ +'<p class="mut" style="margin-top:6px">Use 40 or more songs so every card is different. Audio files add their file names as titles, so name them Title - Artist.</p>'
  +'<div class="row"><div><label for="num">Number of cards</label><input type="number" id="num" min="1" max="200" value="'+(n||20)+'"></div><div><label>&nbsp;</label><label class="chk"><input type="checkbox" id="free" '+(S.free?'checked':'')+'> Free center</label></div></div>'
- +'<p id="err" class="err"></p><button class="btn" onclick="generate()">Make cards</button>'
- +(n?'<h2 style="margin-top:28px">'+n+' cards ready</h2>'
+ +'<p id="err" class="err"></p><button class="btn" onclick="generate()">Make cards</button></section>'
+ +(n?'<section><h2 style="margin-top:0">'+n+' cards ready</h2>'
  +'<label class="chk"><input type="checkbox" data-k="lp" '+(S.lp?'checked':'')+' onchange="opt(this)"> Large print, one card per page (best for retirement homes)</label>'
  +'<label class="chk"><input type="checkbox" data-k="memo" '+(S.memo?'checked':'')+' onchange="opt(this)"> Add “In loving memory of Bryan” to each card</label>'
  +'<button class="btn" onclick="window.print()">Print cards</button>'
- +'<p class="mut noprint" style="margin-top:10px">In the print window, choose your printer or Save as PDF. When the cards are handed out, open the Host Booth tab.</p><div id="sheet"></div>':'');
+ +'<p class="mut noprint" style="margin-top:10px">In the print window, choose your printer or Save as PDF. When the cards are handed out, open Host Booth or let guests use Player Card.</p></section><div id="sheet"></div>':'');
 }
 function playView(){
- if(!S.cards.length)return '<p>Make your cards on the Print Deck tab first.</p><button class="btn" onclick="go(\'setup\')">Go to Print Deck</button>';
+ if(!S.cards.length)return '<section><p>Make your cards on the Print Deck tab first.</p><button class="btn" onclick="go(\'setup\')">Go to Print Deck</button></section>';
  var cur=S.played.length?split(S.songs[S.played[S.played.length-1]]):null;
  var left=S.songs.length-S.played.length;
  var h='<div class="now">'+(cur?'<b>'+esc(cur[0])+'</b><span>'+esc(cur[1])+'</span>':'<span>Press Next song to start the round.</span>')+'</div>'
  +'<p class="mut" style="text-align:center;margin-top:10px">'+S.played.length+' played, '+left+' left</p>'
  +'<button class="btn" onclick="next()"'+(left?'':' disabled')+'>Next song</button>'
  +'<div class="row"><button class="btn alt" onclick="undo()"'+(S.played.length?'':' disabled')+'>Undo last</button><button class="btn alt" onclick="resetGame()">New round</button></div>'
- +'<h2 style="margin-top:30px">Winning pattern</h2><select onchange="setPat(this.value)"><option value="line"'+(S.pattern==="line"?" selected":"")+'>Any line (row, column, or diagonal)</option><option value="corners"'+(S.pattern==="corners"?" selected":"")+'>Four corners</option><option value="blackout"'+(S.pattern==="blackout"?" selected":"")+'>Blackout (every square)</option></select>'
- +'<h2 style="margin-top:30px">Check a card</h2>'
+ +'<section style="margin-top:20px"><h2>Winning pattern</h2><select onchange="setPat(this.value)"><option value="line"'+(S.pattern==="line"?" selected":"")+'>Any line (row, column, or diagonal)</option><option value="corners"'+(S.pattern==="corners"?" selected":"")+'>Four corners</option><option value="blackout"'+(S.pattern==="blackout"?" selected":"")+'>Blackout (every square)</option></select>'
+ +'<h2 style="margin-top:24px">Check a card</h2>'
  +'<div class="row"><input type="number" id="cn" min="1" max="'+S.cards.length+'" placeholder="Card number" value="'+checkNum+'"><button class="btn" style="margin:0;flex:0 0 40%" onclick="check()">Check</button></div>';
  if(checkRes===-2)h+='<p class="status">No card with that number.</p>';
  else if(checkRes!==null){
@@ -220,9 +424,10 @@ function playView(){
   var pw=S.pattern==="blackout"?r.blackout:S.pattern==="corners"?r.corners:r.lines>0;var t=pw?"Winner! "+(S.pattern==="blackout"?"Blackout":S.pattern==="corners"?"Four corners":r.lines+(r.lines>1?" lines":" line")):"Not a winner yet. "+r.marked+" of 25 marked.";
   h+='<div class="status'+(pw?' win':'')+'">'+t+'</div>'+gridHtml(c,S.played);
  }
- if(S.played.length)h+='<h2 style="margin-top:30px">Played so far</h2><ol class="hist" reversed>'+S.played.slice().reverse().map(function(i){var p=split(S.songs[i]);return '<li>'+esc(p[0])+(p[1]?' <span class="mut">'+esc(p[1])+'</span>':'')+'</li>'}).join("")+'</ol>';
+ h+='</section>';
+ if(S.played.length)h+='<section><h2>Played so far</h2><ol class="hist" reversed>'+S.played.slice().reverse().map(function(i){var p=split(S.songs[i]);return '<li>'+esc(p[0])+(p[1]?' <span class="mut">'+esc(p[1])+'</span>':'')+'</li>'}).join("")+'</ol></section>';
  h+=manualList();
- h+='<h2 style="margin-top:30px">Event notes</h2><textarea id="notes" oninput="S.notes=this.value;save()" placeholder="Timeline, announcements, special moments">'+esc(S.notes||"")+'</textarea>';
+ h+='<section style="margin-top:18px"><h2>Event notes</h2><textarea id="notes" oninput="S.notes=this.value;save()" placeholder="Timeline, announcements, special moments">'+esc(S.notes||"")+'</textarea></section>';
  return h;
 }
 function setPat(v){S.pattern=v;save();render()}
@@ -230,17 +435,17 @@ function callSong(i){if(S.played.indexOf(i)<0){S.played.push(i);save();render()}
 function manualList(){
  var un=S.songs.map(function(_,i){return i}).filter(function(i){return S.played.indexOf(i)<0});
  if(!un.length)return "";
- return '<details style="margin-top:22px"><summary style="font-weight:600;cursor:pointer">Tap a song to call it ('+un.length+' left)</summary>'+un.map(function(i){var p=split(S.songs[i]);return '<div class="q"><span>'+esc(p[0])+(p[1]?' <span class="mut">'+esc(p[1])+'</span>':'')+'</span><button onclick="callSong('+i+')">Call</button></div>'}).join("")+'</details>';
+ return '<section style="margin-top:18px"><details><summary style="font-weight:600;cursor:pointer;color:#FCD34D">Tap a song to call it ('+un.length+' left)</summary>'+un.map(function(i){var p=split(S.songs[i]);return '<div class="q"><span>'+esc(p[0])+(p[1]?' <span class="mut">'+esc(p[1])+'</span>':'')+'</span><button onclick="callSong('+i+')">Call</button></div>'}).join("")+'</details></section>';
 }
 function hh(s){var x=5381;s="djdan:"+s;for(var i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return String(x)}
 function lock(){unlocked=false;vipOK=false;render()}
 function lockView(){
- if(!S.pinh)return '<h2>Create a host PIN</h2><p>Only Dan needs this. It keeps the host tools away from guests. Pick 4 or more digits.</p><input type="password" inputmode="numeric" id="pin" placeholder="New PIN"><p class="err" id="perr"></p><button class="btn" onclick="setPin()">Save PIN</button>';
- return '<h2>Host only</h2><p>Enter the host PIN to open the host tools.</p><input type="password" inputmode="numeric" id="pin" placeholder="PIN" onkeydown="if(event.key===\'Enter\')tryPin()"><p class="err" id="perr"></p><button class="btn" onclick="tryPin()">Unlock</button><p class="mut" style="margin-top:18px"><a href="#" onclick="forgotPin();return false">Forgot the PIN?</a></p>';
+ if(!S.pinh)return '<section><h2>Create a host PIN</h2><p class="mut">Only Dan needs this. It keeps the host tools away from guests. Pick 4 or more digits.</p><input type="password" inputmode="numeric" id="pin" placeholder="New PIN"><p class="err" id="perr"></p><button class="btn" onclick="setPin()">Save PIN</button></section>';
+ return '<section><h2>Host only</h2><p class="mut">Enter the host PIN to open the host tools.</p><input type="password" inputmode="numeric" id="pin" placeholder="PIN" onkeydown="if(event.key===\'Enter\')tryPin()"><p class="err" id="perr"></p><button class="btn" onclick="tryPin()">Unlock</button><p class="mut" style="margin-top:18px"><a href="#" onclick="forgotPin();return false" style="color:var(--acc)">Forgot the PIN?</a></p></section>';
 }
 function setPin(){var v=document.getElementById("pin").value.trim();if(v.length<4){document.getElementById("perr").textContent="Use at least 4 digits.";return}S.pinh=hh(v);save();unlocked=true;render()}
 function tryPin(){var v=document.getElementById("pin").value.trim();if(hh(v)===S.pinh){unlocked=true;render()}else document.getElementById("perr").textContent="That PIN is not right."}
-function forgotPin(){if(prompt("Type RESET to clear the PIN. Your songs and cards stay.")==="RESET"){S.pinh="";save();render()}}
+function forgotPin(){S.pinh="";save();render()}
 function G(g){return g.trim().toLowerCase()}
 function plays(g){return S.log.filter(function(l){return l.guest&&G(l.guest)===G(g)}).length}
 function order(){return S.party.slice().sort(function(a,b){return plays(a.guest)-plays(b.guest)||a.t-b.t})}
@@ -264,32 +469,60 @@ function rmVip(i){S.vip.splice(i,1);save();render()}
 function vipEnter(){var v=document.getElementById("vc").value.trim();if(S.vipcode&&v===S.vipcode){vipOK=true;msg="VIP access is on."}else msg="That VIP code is not right.";render()}
 function setVipCode(){S.vipcode=document.getElementById("vcs").value.trim();save();msg=S.vipcode?"VIP code saved.":"VIP code removed.";render()}
 function ruleEv(el){var k=el.dataset.k;S.rules[k]=k==="peak"?el.checked:Math.max(1,parseInt(el.value,10)||1);save();render()}
-function clearNight(){if(confirm("Clear the queue and tonight’s log? Your VIP list stays.")){S.party=[];S.log=[];S.last={};S.since=0;save();render()}}
+function clearNight(){S.party=[];S.log=[];S.last={};S.since=0;save();render()}
 function reqView(){
  var R=S.rules,host=unlocked,vip=host||vipOK,q=order(),n=host?nextUp():null;
  var h=msg?'<div class="msg">'+esc(msg)+'</div>':'';msg="";
  if(host)h+='<div class="now">'+(n?'<span><span class="pill'+(n.src==="Party"?' p':'')+'">'+n.src+'</span>'+(n.guest?esc(n.guest):"Host pick")+'</span><b>'+esc(n.song)+'</b>':'<span>Nothing queued yet.</span>')+'</div><div class="row"><button class="btn" onclick="playUp()"'+(n?'':' disabled')+'>Played it</button>'+(n&&n.src==="Party"?'<button class="btn alt" onclick="rmReq('+n.id+')">Skip</button>':'')+'</div>';
- h+='<h2 style="margin-top:24px">Request a song</h2><p class="mut">One song at a time, and guests who haven’t had a song yet go first.</p><label for="rg">Your name or table</label><input type="text" id="rg"><label for="rs">Song</label><input type="text" id="rs" list="lib" placeholder="Title - Artist"><datalist id="lib">'+S.songs.map(function(s){return '<option value="'+esc(s)+'">'}).join("")+'</datalist><button class="btn" onclick="addReq()">Add request</button>'
- +'<h2 style="margin-top:28px">The fairness queue ('+q.length+' of '+R.cap+')</h2>'+(q.length?q.map(function(x,i){return '<div class="q"><span><b>#'+(i+1)+'</b> '+esc(x.song)+'<br><span class="mut">Requested by '+esc(x.guest)+'</span></span>'+(host?'<button onclick="rmReq('+x.id+')">Remove</button>':'')+'</div>'}).join(""):'<p class="mut">No requests yet.</p>');
+ h+='<section style="margin-top:16px"><h2>Request a song</h2><p class="mut">One song at a time, and guests who haven’t had a song yet go first.</p><label for="rg">Your name or table</label><input type="text" id="rg"><label for="rs">Song</label><input type="text" id="rs" list="lib" placeholder="Title - Artist"><datalist id="lib">'+S.songs.map(function(s){return '<option value="'+esc(s)+'">'}).join("")+'</datalist><button class="btn" onclick="addReq()">Add request</button></section>'
+ +'<section><h2>The fairness queue ('+q.length+' of '+R.cap+')</h2>'+(q.length?q.map(function(x,i){return '<div class="q"><span><b>#'+(i+1)+'</b> '+esc(x.song)+'<br><span class="mut">Requested by '+esc(x.guest)+'</span></span>'+(host?'<button onclick="rmReq('+x.id+')">Remove</button>':'')+'</div>'}).join(""):'<p class="mut">No requests yet.</p>')+'</section>';
  if(vip)h+='<div class="vipbox"><h2 style="margin:0 0 6px">VIP must-play list</h2><p class="mut">Songs the host or guest of honor wants played. Dan works them in during the night.</p><div class="row"><input type="text" id="vs" placeholder="Title - Artist"><button class="btn" style="margin:0;flex:0 0 28%" onclick="addVip()">Add</button></div>'+S.vip.map(function(s,i){var d=vipLeft().indexOf(s)<0;return '<div class="q"><span'+(d?' class="mut"':'')+'>'+esc(s)+(d?' (played)':'')+'</span>'+(host?'<button onclick="rmVip('+i+')">Remove</button>':'')+'</div>'}).join("")+'</div>';
  else if(S.vipcode)h+='<div class="vipbox"><b>VIP?</b><div class="row" style="margin-top:8px"><input type="password" id="vc" placeholder="VIP code"><button class="btn" style="margin:0;flex:0 0 35%" onclick="vipEnter()">Enter</button></div></div>';
  if(host){
-  h+='<h2 style="margin-top:30px">Fairness rules</h2><div class="rules">'
+  h+='<section style="margin-top:20px"><h2>Fairness rules</h2><div class="rules">'
   +'<label>Requests per guest in the queue<input type="number" min="1" data-k="max" value="'+R.max+'" onchange="ruleEv(this)"></label>'
   +'<label>Minutes between a guest’s requests<input type="number" min="1" data-k="cool" value="'+R.cool+'" onchange="ruleEv(this)"></label>'
   +'<label>Queue limit<input type="number" min="1" data-k="cap" value="'+R.cap+'" onchange="ruleEv(this)"></label>'
   +'<label>VIP song after every N party songs<input type="number" min="1" data-k="vipEvery" value="'+R.vipEvery+'" onchange="ruleEv(this)"></label>'
   +'<label>Peak mode: 1 request each, double the wait<input type="checkbox" data-k="peak" '+(R.peak?'checked':'')+' onchange="ruleEv(this)"></label></div>'
-  +'<label for="vcs">VIP code (give it to the host or guest of honor)</label><div class="row"><input type="text" id="vcs" value="'+esc(S.vipcode)+'"><button class="btn" style="margin:0;flex:0 0 30%" onclick="setVipCode()">Save</button></div>'
-  +'<h2 style="margin-top:30px">Played tonight ('+S.log.length+')</h2>'+(S.log.length?S.log.slice().reverse().map(function(l){return '<div class="q"><span><span class="pill'+(l.src==="Party"?' p':'')+'">'+l.src+'</span>'+esc(l.song)+(l.guest?' <span class="mut">for '+esc(l.guest)+'</span>':'')+'</span></div>'}).join(""):'<p class="mut">Nothing yet.</p>')
-  +'<button class="btn alt" onclick="clearNight()">Start a new night</button><button class="btn alt" onclick="lock()">Lock host tools</button>';
+  +'<label for="vcs">VIP code (give it to the host or guest of honor)</label><div class="row"><input type="text" id="vcs" value="'+esc(S.vipcode)+'"><button class="btn" style="margin:0;flex:0 0 30%" onclick="setVipCode()">Save</button></div></section>'
+  +'<section><h2>Played tonight ('+S.log.length+')</h2>'+(S.log.length?S.log.slice().reverse().map(function(l){return '<div class="q"><span><span class="pill'+(l.src==="Party"?' p':'')+'">'+l.src+'</span>'+esc(l.song)+(l.guest?' <span class="mut">for '+esc(l.guest)+'</span>':'')+'</span></div>'}).join(""):'<p class="mut">Nothing yet.</p>')
+  +'<button class="btn alt" onclick="clearNight()">Start a new night</button><button class="btn alt" onclick="lock()">Lock host tools</button></section>';
  }
+ return h;
+}
+function toggleMark(pos){
+ var k=playerCard+":"+pos;
+ playerMarks[k]=!playerMarks[k];
+ render();
+}
+function pickPlayerCard(v){
+ playerCard=Math.max(1,Math.min(Math.max(1,S.cards.length),parseInt(v,10)||1));
+ render();
+}
+function cardView(){
+ if(!S.cards.length)return '<section><h2>No cards ready yet</h2><p class="mut">Once DJ Dan creates the deck in Print Deck, your digital card will appear here—or ask Dan for a printed card!</p></section>';
+ if(playerCard>S.cards.length)playerCard=1;
+ var c=S.cards[playerCard-1];
+ var h='<section><h2>Your Bingo Card</h2><p class="mut">Pick your card number and tap squares as DJ Dan plays each song.</p>'
+ +'<label for="pcn">Card number (1 to '+S.cards.length+')</label>'
+ +'<div class="row"><select id="pcn" onchange="pickPlayerCard(this.value)">'+S.cards.map(function(_,idx){var num=idx+1;return '<option value="'+num+'"'+(num===playerCard?' selected':'')+'>Card #'+num+'</option>'}).join("")+'</select>'
+ +'<button class="btn alt" style="margin:0" onclick="playerMarks={};render()">Clear marks</button></div></section>'
+ +'<div class="card" style="margin-top:16px"><h3><span>'+esc(S.title)+'</span><span>Card '+playerCard+'</span></h3>'
+ +'<div class="grid">'+["B","I","N","G","O"].map(function(l){return '<div class="hd">'+l+'</div>'}).join("")
+ +c.map(function(songIdx,pos){
+  if(songIdx<0)return '<div class="cell free">FREE</div>';
+  var p=split(S.songs[songIdx]);
+  var hit=!!playerMarks[playerCard+":"+pos];
+  return '<button type="button" onclick="toggleMark('+pos+')" class="cell'+(hit?' hit':'')+'" style="cursor:pointer"><b>'+esc(p[0])+'</b>'+(p[1]?'<i>'+esc(p[1])+'</i>':'')+'</button>';
+ }).join("")+'</div>'
+ +(S.memo?'<p class="memo">In loving memory of Bryan</p>':'')+'</div>';
  return h;
 }
 function render(){
  document.querySelectorAll("nav button").forEach(function(b){b.className=b.dataset.t===tab?"on":""});
  var host=tab==="setup"||tab==="play";
- document.getElementById("view").innerHTML=tab==="home"?homeView():tab==="req"?reqView():(host&&!unlocked)?lockView():(tab==="setup"?setupView():playView())+'<button class="btn alt noprint" style="margin-top:28px" onclick="lock()">Lock host tools</button>';
+ document.getElementById("view").innerHTML=tab==="home"?homeView():tab==="card"?cardView():tab==="req"?reqView():(host&&!unlocked)?lockView():(tab==="setup"?setupView():playView())+(host&&unlocked?'<button class="btn alt noprint" style="margin-top:24px" onclick="lock()">Lock host tools</button>':'');
  if(tab==="setup")drawSheet();
 }
 document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){go(b.dataset.t)}});
