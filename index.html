@@ -516,11 +516,11 @@ function cardView(){
   var hit=!!playerMarks[playerCard+":"+pos];
   return +'<button class="btn" onclick="window.print()">Print cards</button>'
 +'<a class="btn alt" href="mailto:danbookhart@yahoo.com?subject=DJ%20Dan%20Bingo%20Cards&body=Open%20this%20link%20on%20your%20phone%20or%20computer%20to%20print%20the%20bingo%20cards:%0A%0Ahttps://phiprime13.github.io/djdan-bingo/%0A%0A1.%20Go%20to%20the%20Print%20Deck%20tab%0A2.%20Tap%20Print%20cards%0A3.%20Choose%20your%20printer%20or%20Save%20as%20PDF" style="display:block;text-align:center;margin-top:10px;text-decoration:none;">Email me the print link</a>'
-+'<p class="mut noprint" style="margin-top:10px">In the print window, choose your printer or Save as PDF. When the cards are handed out, open Host Booth or let guests use Player Card.</p></section><div id="sheet"></div>':'');
- return h;}).join("")+'</div>'
++'<p class="mut noprint" style="margin-top:10px">In the print window, choose your printer or Save as PDF. When the cards are handed out, open Host Booth or let guests use Player Card.</p></section><div id="sheet"></div>':'');return h;}).join("")+'</div>'
 +(S.memo?'<p class="memo">In loving memory of Bryan</p>':'')+'</div>';
  return h;
-}
+ }
+ 
 }
 function render(){
  document.querySelectorAll("nav button").forEach(function(b){b.className=b.dataset.t===tab?"on":""});
