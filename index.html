@@ -501,7 +501,6 @@ function pickPlayerCard(v){
  render();
 }
 function cardView(){
-function cardView(){
  if(!S.cards.length)return '<section><h2>No cards ready yet</h2><p class="mut">Once DJ Dan creates the deck in Print Deck, your digital card will appear here—or ask Dan for a printed card!</p></section>';
  if(playerCard>S.cards.length)playerCard=1;
  var c=S.cards[playerCard-1];
@@ -520,8 +519,6 @@ function cardView(){
  +(S.memo?'<p class="memo">In loving memory of Bryan</p>':'')+'</div>';
  return h;
 }
-}
- 
 }
 function render(){
  document.querySelectorAll("nav button").forEach(function(b){b.className=b.dataset.t===tab?"on":""});
